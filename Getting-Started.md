@@ -119,11 +119,20 @@ sudo udevadm trigger --subsystem-match=tty --action=change
 4. Boot the phone into recovery. Select **Install custom OS → CosmOS (replaces Linux) → DEBIAN_KDE**. **This replaces the Linux partition's contents.**
 5. Reboot into **DEBIAN_KDE**.
 6. Log in with the account chosen during installation. The defaults are **cosmos / cosmos**; the default password must be changed at first login.
-7. Connect to Wi-Fi, complete configuration, and select **Finish**. Setup installs the software and opens Neovim.
+7. Connect to Wi-Fi, complete configuration, and select **Save and Apply**. Setup installs the software and opens Neovim.
 
 The initial keyboard layout is **Japanese (Cosmo keyboard)**. Change it in the configuration tool's **System** tab.
 
-## 4. Update over USB
+## 4. Update packages
+
+On the phone, open **Space → System → Packages**, or run:
+
+```sh
+sudo apt update
+sudo apt upgrade
+```
+
+## Deploy a checkout over USB
 
 Boot CosmOS, connect the phone to the computer, and close other USB serial terminals. From the repository, run:
 
@@ -132,7 +141,7 @@ git pull --recurse-submodules
 make deploy
 ```
 
-Deployment applies the checkout's software and configuration, then restarts the graphical session. The phone downloads packages through the computer's internet connection.
+Deployment synchronizes changed files and deletions, installs changed local packages, and applies changed provisioning inputs. Session changes restart the desktop; kernel changes require a reboot.
 
 ## Change settings
 
@@ -140,7 +149,6 @@ On the phone:
 
 ```sh
 cosmos config
-cosmos apply
 ```
 
 Enable **Automatic login** in the System tab after changing the initial password.
